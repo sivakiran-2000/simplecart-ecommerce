@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<div class="form-wrap"><h1>Checkout</h1><p>Demo checkout only. No payment is taken.</p><form method="post" class="checkout-form">
+<label>Full name<input name="name" required maxlength="120"></label><label>Email<input type="email" name="email" required maxlength="160"></label><label>Delivery address<textarea name="address" required rows="4"></textarea></label><button type="submit">Place demo order</button></form></div>{% endblock %}

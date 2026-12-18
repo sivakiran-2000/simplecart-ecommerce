@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Shop · SimpleCart{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow">WELCOME TO SIMPLECART</p><h1>Everyday essentials,<br>made simple.</h1><p>A small demo store for learning AWS deployment.</p></section>
+<h2>Featured products</h2><div class="grid">
+{% for product in products %}<article class="product-card"><a class="product-visual" href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.emoji }}</a>
+<div class="product-info"><h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3><p>{{ product.description }}</p><div class="card-bottom"><strong>{{ product.price|inr }}</strong><form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><button>Add to cart</button></form></div></div></article>{% endfor %}
+</div>{% endblock %}

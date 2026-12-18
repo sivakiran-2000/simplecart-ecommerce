@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SimpleCart{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}">SimpleCart</a>
+<nav><a href="{{ url_for('index') }}">Shop</a><a href="{{ url_for('cart') }}">Cart 🛒</a></nav></header>
+<main class="container">
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="flash">{% for message in messages %}{{ message }}{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer>SimpleCart demo · No real payments are collected</footer>
+</body></html>

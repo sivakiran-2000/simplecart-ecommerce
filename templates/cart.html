@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Your cart</h1>
+{% if cart_items %}<form method="post" action="{{ url_for('update_cart') }}"><div class="cart-list">
+{% for item in cart_items %}<div class="cart-row"><span class="cart-emoji">{{ item.product.emoji }}</span><div class="grow"><strong>{{ item.product.name }}</strong><p>{{ item.product.price|inr }} each</p></div><label>Qty <input type="number" min="0" max="20" name="{{ item.product.id }}" value="{{ item.quantity }}"></label><strong>{{ item.subtotal|inr }}</strong></div>{% endfor %}</div><button class="secondary" type="submit">Update cart</button></form>
+<div class="total"><strong>Total: {{ total|inr }}</strong><a class="button" href="{{ url_for('checkout') }}">Proceed to checkout</a></div>
+{% else %}<p>Your cart is empty. <a href="{{ url_for('index') }}">Browse products</a>.</p>{% endif %}{% endblock %}
